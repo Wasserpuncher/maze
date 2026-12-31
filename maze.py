@@ -55,6 +55,8 @@ class Maze:
 
     def carve(self, a: tuple[int, int], b: tuple[int, int]) -> None:
         """Open a passage between adjacent cells a and b (both directions)."""
+        if a not in self.cells or b not in self.cells:
+            raise ValueError("passage endpoints must be inside the maze")
         ax, ay = a
         bx, by = b
         dx, dy = bx - ax, by - ay

@@ -235,6 +235,13 @@ class TestSolver(unittest.TestCase):
 
 
 class TestEdgeCases(unittest.TestCase):
+    def test_invalid_carve_does_not_change_either_cell(self):
+        maze = M.Maze(1, 1)
+        for a, b in [((0, 0), (1, 0)), ((-1, 0), (0, 0))]:
+            with self.assertRaises(ValueError):
+                maze.carve(a, b)
+            self.assertEqual(maze.cells, {(0, 0): 0})
+
 
     def test_one_by_one(self):
         mz = M.generate(1, 1, seed=1)
